@@ -6,6 +6,8 @@ applyTo: "**/Makefile, **/makefile, **/*.mk, **/GNUmakefile"
 # Makefile Development Instructions
 
 Instructions for writing clean, maintainable, and portable GNU Make Makefiles.
+<!-- markdown-link-check-disable-next-line -->
+
 These instructions are based on the [GNU Make manual](https://www.gnu.org/software/make/manual/).
 
 ## General Principles

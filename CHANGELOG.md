@@ -1,4 +1,8 @@
+<!-- Repeated section headings (Added/Changed/Fixed) per release are expected
+     in the Keep a Changelog format, so MD024 is disabled for this file. -->
 <!-- Markdownlint-disable MD024 -->
+
+<!-- markdown-link-check-disable -->
 
 # Changelog
 
@@ -8,6 +12,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [8.8.0] - 2026-11-23
+
+### Added
+
+- Normalized release notes for versions 8.6.0 to 8.7.3, enabling clear version history for users and maintainers with detailed information on new features, optimizations, and fixes for YAML frontmatter stability and YouTube stat count accuracy. [aecbab94](https://github.com/electrocucaracha/yt-summarizer/commit/aecbab941c9ed3453f96502c9c40e11b93258047)
 
 ## [8.7.3] - 2026-11-23
 
