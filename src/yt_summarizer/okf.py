@@ -15,8 +15,10 @@
 
 """Filesystem storage backend using the Open Knowledge Format (OKF).
 
-Persists playlists and videos as a bundle of markdown files with YAML
-frontmatter, as described by the OKF specification (https://okf.md/spec/).
+Persists playlists and videos as a bundle of markdown files, as described by the
+OKF specification (https://okf.md/spec/). Only video concept notes carry YAML
+frontmatter; index, README, and log pages are plain markdown because the
+documentation site builder rejects frontmatter on non-concept files.
 
 The generated layout is::
 
@@ -475,7 +477,7 @@ class Client:
 
         # Write or update README.md (Executive Report) if playlist_summary is available
         if playlist_summary and playlist_summary.strip():
-            self._write_executive_report(directory, title, slug, playlist_summary)
+            self._write_executive_report(directory, title, playlist_summary)
         else:
             legacy_readme = directory / "README.md"
             if legacy_readme.is_file():
@@ -486,17 +488,18 @@ class Client:
             if not self._video_path(title, video).is_file() or video.summary:
                 self.write_video(video, playlist_title=title, nav_order=idx)
 
-        playlist_frontmatter = self._playlist_frontmatter(title, slug, playlist_url)
-
         playlist_index_path = directory / "index.md"
+        source = (
+            f"Source: [YouTube playlist]({playlist_url})\n\n" if playlist_url else ""
+        )
         overview = (
             f"## Executive Overview\n\n{_format_summary(playlist_summary)}\n\n"
             if playlist_summary.strip()
             else ""
         )
         playlist_index_path.write_text(
-            f"{playlist_frontmatter}\n\n"
             f"# {title}\n\n"
+            f"{source}"
             f"{overview}"
             "## Talks\n\n"
             "| Talk Title | Core Summary |\n"
@@ -510,64 +513,18 @@ class Client:
         logger.info("Wrote OKF playlist bundle: %s", playlist_index_path)
         return playlist_index_path
 
-    def _playlist_frontmatter(
-        self, title: str, slug: str, playlist_url: str | None
-    ) -> str:
-        """Render frontmatter for a playlist index."""
-        fields: dict[str, Any] = {
-            "layout": "default",
-            "title": title,
-            "has_children": True,
-            "nav_order": self._get_playlist_nav_order(slug),
-            "okf_version": OKF_VERSION,
-        }
-        if playlist_url:
-            fields["resource"] = playlist_url
-        return _render_frontmatter(fields)
-
     def _write_executive_report(
-        self, directory: Path, title: str, slug: str, summary: str
+        self, directory: Path, title: str, summary: str
     ) -> Path:
         """Write the executive report README.md inside the playlist folder."""
         readme_path = directory / "README.md"
-        frontmatter = _render_frontmatter(
-            {
-                "layout": "default",
-                "title": f"Executive Report: {title}",
-                "parent": title,
-                "nav_order": 1,
-                "type": "Executive Report",
-                "okf_version": OKF_VERSION,
-                "description": f"Executive report and summary of the {title} conference.",
-                "tags": [slug, "executive-report"],
-                "status": "stable",
-            }
-        )
-        formatted_summary = _format_summary(summary)
         body = (
             f"# Executive Report: {title}\n\n"
             f"## Executive Overview\n\n"
-            f"{formatted_summary}\n"
+            f"{_format_summary(summary)}\n"
         )
-        readme_path.write_text(f"{frontmatter}\n\n{body}", encoding="utf-8")
+        readme_path.write_text(body, encoding="utf-8")
         return readme_path
-
-    def _get_playlist_nav_order(self, current_slug: str) -> int:
-        """Return the 1-based navigation order for a playlist within the bundle."""
-        if not self.root.is_dir():
-            return 2
-        playlist_slugs = sorted(
-            p.name
-            for p in self.root.iterdir()
-            if p.is_dir() and not p.name.startswith(".") and "assets" not in p.parts
-        )
-        if current_slug not in playlist_slugs:
-            playlist_slugs.append(current_slug)
-            playlist_slugs.sort()
-        try:
-            return playlist_slugs.index(current_slug) + 2
-        except ValueError:
-            return 2
 
     def _write_config_yml(self) -> None:
         """Write docs/_config.yml for theme support."""
@@ -584,15 +541,7 @@ class Client:
         log_path = self.root / "log.md"
         if not log_path.is_file():
             today = datetime.now(UTC).strftime("%Y-%m-%d")
-            frontmatter = _render_frontmatter(
-                {
-                    "layout": "default",
-                    "title": "Directory Update Log",
-                    "nav_exclude": True,
-                }
-            )
             log_path.write_text(
-                f"{frontmatter}\n\n"
                 "# Directory Update Log\n\n"
                 f"## {today}\n\n"
                 "- **Creation**: Built the OKF v0.2 knowledge bundle from YouTube videos.\n",
@@ -631,17 +580,7 @@ class Client:
                     f"- [{title} ({note_label})]({path.name}/index.md) - Topic collection"
                 )
 
-        root_frontmatter = _render_frontmatter(
-            {
-                "layout": "default",
-                "title": "Home",
-                "nav_order": 1,
-                "okf_version": OKF_VERSION,
-            }
-        )
-
         (self.root / "index.md").write_text(
-            f"{root_frontmatter}\n\n"
             "# Conference Knowledge Collections\n\n"
             "## Collections\n\n" + "\n".join(entries) + "\n",
             encoding="utf-8",

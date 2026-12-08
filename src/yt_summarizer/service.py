@@ -33,7 +33,7 @@ from youtube_transcript_api.proxies import WebshareProxyConfig
 
 from .llm import EXECUTIVE_SUMMARY_CHAR_LIMIT
 from .llm import Client as LLMClient
-from .model import YouTubeVideo
+from .model import YouTubeVideo, merge_youtube_stats
 from .notion import Client as NotionClient
 from .okf import Client as OKFClient
 from .youtube import Client as YouTubeClient
@@ -311,8 +311,9 @@ class YouTubeSummarizerService:
             self._upsert_video_in_notion(updated_video)
 
         if self.okf_client:
-            updated_video.youtube_stats.update(
-                self.youtube_client.get_video_stats(updated_video.url)
+            updated_video.youtube_stats = merge_youtube_stats(
+                updated_video.youtube_stats,
+                self.youtube_client.get_video_stats(updated_video.url),
             )
         if self.okf_client and (
             content_changed
@@ -347,7 +348,7 @@ class YouTubeSummarizerService:
                     logger.warning("No YouTube stats retrieved for %s", video.url)
                     failed += 1
                     continue
-                merged = video.youtube_stats | fresh
+                merged = merge_youtube_stats(video.youtube_stats, fresh)
                 if merged != video.youtube_stats:
                     self.okf_client.update_video_stats(path, merged)
                 updated += 1

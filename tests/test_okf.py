@@ -151,11 +151,12 @@ class TestOKFClient(unittest.TestCase):
         playlist_index = (self.root / "k8s-weekly" / "index.md").read_text(
             encoding="utf-8"
         )
-        self.assertIn("layout: default", playlist_index)
-        self.assertIn("title: K8s Weekly", playlist_index)
-        self.assertIn("has_children: true", playlist_index)
-        self.assertIn('okf_version: "0.2"', playlist_index)
+        self.assertFalse(playlist_index.startswith("---"))
         self.assertIn("# K8s Weekly", playlist_index)
+        self.assertIn(
+            "Source: [YouTube playlist](https://youtube.com/playlist?list=abc123)",
+            playlist_index,
+        )
         self.assertIn("## Executive Overview", playlist_index)
         self.assertIn("## Talks", playlist_index)
         self.assertIn("| Talk Title | Core Summary |", playlist_index)
@@ -168,20 +169,14 @@ class TestOKFClient(unittest.TestCase):
         readme_path = self.root / "k8s-weekly" / "README.md"
         self.assertTrue(readme_path.is_file())
         readme_content = readme_path.read_text(encoding="utf-8")
-        self.assertIn("type: Executive Report", readme_content)
-        self.assertIn("Executive Report: K8s Weekly", readme_content)
-        self.assertIn("parent: K8s Weekly", readme_content)
-        self.assertIn("nav_order: 1", readme_content)
+        self.assertFalse(readme_content.startswith("---"))
         self.assertIn("# Executive Report: K8s Weekly", readme_content)
         self.assertIn("## Executive Overview", readme_content)
         self.assertIn("Everything about Kubernetes.", readme_content)
 
         # Root index
         root_index = (self.root / "index.md").read_text(encoding="utf-8")
-        self.assertIn('okf_version: "0.2"', root_index)
-        self.assertIn("layout: default", root_index)
-        self.assertIn("title: Home", root_index)
-        self.assertIn("nav_order: 1", root_index)
+        self.assertFalse(root_index.startswith("---"))
         self.assertIn("# Conference Knowledge Collections", root_index)
         self.assertIn("## Collections", root_index)
         self.assertIn("- [K8s Weekly (1 note)](k8s-weekly/index.md)", root_index)
@@ -219,9 +214,7 @@ class TestOKFClient(unittest.TestCase):
         self.assertIn("enable_copy_code_button: true", config_content)
 
         log_content = (self.root / "log.md").read_text(encoding="utf-8")
-        self.assertIn("layout: default", log_content)
-        self.assertIn("title: Directory Update Log", log_content)
-        self.assertIn("nav_exclude: true", log_content)
+        self.assertFalse(log_content.startswith("---"))
         self.assertIn("# Directory Update Log", log_content)
 
     def test_bundle_conforms_to_okf_checker(self):
@@ -236,7 +229,9 @@ class TestOKFClient(unittest.TestCase):
         # Validate bundle structure matching yt-conferences check_okf.py
         index_path = self.root / "index.md"
         self.assertTrue(index_path.is_file())
-        self.assertIn('okf_version: "0.2"', index_path.read_text(encoding="utf-8"))
+        index_text = index_path.read_text(encoding="utf-8")
+        self.assertFalse(index_text.startswith("---"))
+        self.assertIn("# Conference Knowledge Collections", index_text)
 
         directories = [
             p for p in self.root.rglob("*") if p.is_dir() and "assets" not in p.parts

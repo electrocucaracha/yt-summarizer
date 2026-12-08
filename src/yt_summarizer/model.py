@@ -49,6 +49,23 @@ def normalize_youtube_stats(data: object) -> dict[str, int]:
     }
 
 
+def merge_youtube_stats(
+    current: Mapping[str, int] | None, fresh: Mapping[str, int]
+) -> dict[str, int]:
+    """Overlay ``fresh`` counts on ``current`` without losing known values.
+
+    Counts missing from ``fresh`` are kept. A fresh view count of zero never
+    replaces a positive one: YouTube serves zero for degraded responses (consent
+    or rate-limit pages), and real view counts don't drop to zero.
+    """
+    merged = dict(current or {})
+    for key, value in fresh.items():
+        if key == "view_count" and value == 0 and merged.get(key, 0) > 0:
+            continue
+        merged[key] = value
+    return merged
+
+
 class YouTubeVideo:
     """Represents a YouTube video with its metadata and analysis results.
 

@@ -2,7 +2,7 @@
 
 import unittest
 
-from yt_summarizer.model import YouTubeVideo
+from yt_summarizer.model import YouTubeVideo, merge_youtube_stats
 
 
 class TestYouTubeVideo(unittest.TestCase):
@@ -109,3 +109,20 @@ class TestYouTubeVideo(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_merge_youtube_stats_ignores_zero_views_over_known_views():
+    """A zero view count never replaces a positive one; other counts update."""
+    merged = merge_youtube_stats(
+        {"view_count": 120, "like_count": 5}, {"view_count": 0, "like_count": 0}
+    )
+    assert merged == {"view_count": 120, "like_count": 0}
+
+
+def test_merge_youtube_stats_accepts_first_zero_and_keeps_missing():
+    """Zero is stored when nothing is known; missing counts are retained."""
+    assert merge_youtube_stats(None, {"view_count": 0}) == {"view_count": 0}
+    assert merge_youtube_stats({"like_count": 3}, {"view_count": 9}) == {
+        "like_count": 3,
+        "view_count": 9,
+    }
