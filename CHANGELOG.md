@@ -13,6 +13,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [9.1.0] - 2026-12-08
+
+### Added
+
+- A funding configuration was added so the project surfaces GitHub's Sponsor button and directs supporters to its funding pages. [c8397c55](https://github.com/electrocucaracha/yt-summarizer/commit/c8397c55d5d06303c0c394562023fbfe7ff6c4a6)
+
+## [9.0.0] - 2026-12-08
+
+### Removed
+
+- Generated OKF bundles now emit YAML frontmatter only for video concept notes, since the documentation site builder rejects frontmatter on other pages and previously failed bundle builds. [ae107b82](https://github.com/electrocucaracha/yt-summarizer/commit/ae107b8280905499e13319e26cf7c372b0dd73b0)
+
+## [8.9.2] - 2026-12-07
+
+### Changed
+
+- Video metrics refresh now reads view and like counts from a small YouTube response instead of scraping the watch page, cutting per-video traffic to roughly 70 KB, and channel subscriber counts are no longer stored in frontmatter, so existing documents will stop carrying that value. [9e3ae4d0](https://github.com/electrocucaracha/yt-summarizer/commit/9e3ae4d0d78516f2419e767b9eebb0d4401119c9)
+
+## [8.9.1] - 2026-12-04
+
+### Changed
+
+- Routine maintenance refreshes CI and pre-commit tooling to newer releases, keeping automation reliable and compatible with current platform behavior. [d7ebb555](https://github.com/electrocucaracha/yt-summarizer/commit/d7ebb555add85ac4c4b2b596554cd1b14baa0364)
+
+## [8.9.0] - 2026-12-04
+
+### Added
+
+- Documentation tooling suppressions were added so lint and link-check automation no longer flags intentional patterns in the changelog and Makefile guidance, reducing false positives for maintainers. [5e4fa6ed](https://github.com/electrocucaracha/yt-summarizer/commit/5e4fa6ed16f0d93f82dfea15e2454e670f6efee5)
+
 ## [8.8.0] - 2026-11-23
 
 ### Added
