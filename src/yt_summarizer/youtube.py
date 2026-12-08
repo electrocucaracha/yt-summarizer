@@ -22,12 +22,15 @@ robust handling of various YouTube video formats and restrictions.
 """
 
 import logging
+import re
 import time
 from urllib.parse import parse_qs, urlparse
 
 import requests
 import yt_dlp
 from bs4 import BeautifulSoup
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 from youtube_transcript_api import YouTubeTranscriptApi
 from youtube_transcript_api._errors import (
     AgeRestricted,
@@ -44,6 +47,35 @@ logger = logging.getLogger(__name__)
 DEFAULT_LANGUAGE = "en"
 # Languages tried after the requested one; the LLM translates the result.
 FALLBACK_TRANSCRIPT_LANGUAGES = ("en", "en-US", "en-GB", "es", "es-419")
+
+
+# Retries back off exponentially and honor ``Retry-After`` so large refreshes
+# slow down under rate limiting instead of failing or hammering YouTube.
+RATE_LIMIT_RETRY = Retry(
+    total=4,
+    backoff_factor=2,
+    status_forcelist=(429, 500, 502, 503, 504),
+    allowed_methods=None,
+    respect_retry_after_header=True,
+)
+OEMBED_ENDPOINT = "https://www.youtube.com/oembed"
+NEXT_ENDPOINT = "https://www.youtube.com/youtubei/v1/next?prettyPrint=false"
+NEXT_CLIENT = {"clientName": "WEB", "clientVersion": "2.20250101.00.00", "hl": "en"}
+VIEWS_RE = re.compile(r'"originalViewCount":"(\d+)"')
+# Present in ``next`` responses of playable videos; missing for private,
+# deleted, or otherwise unavailable ones.
+VIDEO_INFO_MARKER = '"videoPrimaryInfoRenderer"'
+LIKES_RE = re.compile(r'"expandedLikeCountIfIndifferent":\{"content":"([\d,]+)"')
+
+
+def parse_next_stats(body: str) -> dict[str, int]:
+    """Extract view and like counts from a YouTube ``next`` response body."""
+    found: dict[str, object] = {}
+    if match := VIEWS_RE.search(body):
+        found["view_count"] = int(match.group(1))
+    if match := LIKES_RE.search(body):
+        found["like_count"] = int(match.group(1).replace(",", ""))
+    return normalize_youtube_stats(found)
 
 
 def transcript_languages(language: str = DEFAULT_LANGUAGE) -> tuple[str, ...]:
@@ -70,6 +102,8 @@ class Client:
             proxy_password: Optional proxy password for YouTube client.
             language: Preferred transcript language code.
         """
+        self.session = requests.Session()
+        self.session.mount("https://", HTTPAdapter(max_retries=RATE_LIMIT_RETRY))
         self.languages = transcript_languages(language)
         self.ytt_api = YouTubeTranscriptApi()
         self.proxy_config = None
@@ -80,8 +114,53 @@ class Client:
             logger.debug("Using Webshare proxy for transcript retrieval")
             self.ytt_api = YouTubeTranscriptApi(proxy_config=self.proxy_config)
 
+    def _get_next_stats(self, url: str) -> dict[str, int] | None:
+        """Fetch counts from the small ``next`` API response (about 70 KB).
+
+        Returns ``None`` when YouTube keeps rate limiting after the retries or
+        reports the video as unavailable (e.g. private or deleted), so callers
+        do not escalate to the much heavier page scrape.
+        """
+        video_id = parse_qs(urlparse(url).query).get("v", [None])[0]
+        if not video_id:
+            return {}
+        proxies = self.proxy_config.to_requests_dict() if self.proxy_config else None
+        try:
+            response = self.session.post(
+                NEXT_ENDPOINT,
+                json={"videoId": video_id, "context": {"client": NEXT_CLIENT}},
+                proxies=proxies,
+                timeout=30,
+            )
+            response.raise_for_status()
+        except requests.exceptions.RetryError as err:
+            logger.warning(
+                "YouTube rate limited the stats request for %s: %s", url, err
+            )
+            return None
+        except requests.RequestException as err:
+            logger.debug("YouTube next request failed for %s: %s", url, err)
+            return {}
+        if VIDEO_INFO_MARKER not in response.text:
+            logger.info("Video unavailable (private or deleted): %s", url)
+            return None
+        return parse_next_stats(response.text)
+
     def get_video_stats(self, url: str) -> dict[str, int]:
-        """Fetch public video and channel counts without downloading media."""
+        """Fetch public view and like counts without downloading media.
+
+        Tries the lightweight ``next`` API first and falls back to scraping the
+        watch page with yt-dlp only when the request fails or the response no
+        longer exposes the view count of an available video.
+        """
+        stats = self._get_next_stats(url)
+        if stats is None:
+            return {}
+        if "view_count" in stats:
+            return stats
+        return self._get_ytdlp_stats(url)
+
+    def _get_ytdlp_stats(self, url: str) -> dict[str, int]:
         options = {
             "quiet": True,
             "ignore_no_formats_error": True,
@@ -251,7 +330,31 @@ class Client:
 
         return ""
 
+    def _get_oembed_title(self, url: str) -> str | None:
+        """Fetch the title from the tiny oEmbed JSON response (under 1 KB)."""
+        proxies = self.proxy_config.to_requests_dict() if self.proxy_config else None
+        try:
+            response = self.session.get(
+                OEMBED_ENDPOINT,
+                params={"url": url, "format": "json"},
+                proxies=proxies,
+                timeout=30,
+            )
+            response.raise_for_status()
+            title = response.json().get("title")
+        except (requests.exceptions.RequestException, ValueError) as err:
+            logger.debug("oEmbed title request failed for %s: %s", url, err)
+            return None
+        return title.strip() if isinstance(title, str) and title.strip() else None
+
     def get_video_title(self, url: str) -> str:
+        """Return the video title, preferring the lightweight oEmbed endpoint.
+
+        Falls back to reading the full watch page when oEmbed fails.
+        """
+        return self._get_oembed_title(url) or self._get_page_title(url)
+
+    def _get_page_title(self, url: str) -> str:
         """Extract the video title from the YouTube page.
 
         Parses the video page HTML and extracts the title from the Open Graph

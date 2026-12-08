@@ -29,7 +29,6 @@ logger = logging.getLogger(__name__)
 YOUTUBE_STAT_FIELDS = {
     "view_count": "view_count",
     "like_count": "like_count",
-    "channel_subscriber_count": "channel_follower_count",
 }
 
 

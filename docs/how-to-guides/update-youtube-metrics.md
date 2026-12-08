@@ -32,6 +32,10 @@ Updated 120 video(s); 3 failed.
 All playlists (conferences) under the root are processed in one run.
 Videos are fetched in parallel (one worker per CPU core), and only metadata is requested:
 no transcripts, subtitles, or media manifests are downloaded.
+Counts come from a small YouTube response (about 70 KB per video) requested
+through the proxy when configured, with no YouTube API key.
+If it returns no view count, the command falls back to reading the watch page,
+which is several times larger.
 
 ## Check the result
 
@@ -42,7 +46,6 @@ Its `youtube_stats` frontmatter now holds the current values:
 youtube_stats:
   view_count: 2152
   like_count: 75
-  channel_subscriber_count: 41100
 ```
 
 Review the changes with `git diff`.

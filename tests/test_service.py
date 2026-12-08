@@ -7,6 +7,7 @@ import unittest
 from tempfile import TemporaryDirectory
 from unittest.mock import MagicMock, patch
 
+import requests
 from yt_dlp.utils import DownloadError
 
 from yt_summarizer.llm import EXECUTIVE_SUMMARY_CHAR_LIMIT
@@ -204,8 +205,14 @@ class TestYouTubeSummarizerService(unittest.TestCase):
                         video, playlist_title="K8s"
                     )
 
+    @patch(
+        "yt_summarizer.youtube.requests.Session.post",
+        side_effect=requests.ConnectionError(),
+    )
     @patch("yt_summarizer.youtube.yt_dlp.YoutubeDL")
-    def test_upsert_refreshes_only_available_okf_stats(self, mock_youtube_dl):
+    def test_upsert_refreshes_only_available_okf_stats(
+        self, mock_youtube_dl, _mock_post
+    ):
         """Public counts round-trip without regenerating content or writing Notion."""
         video = YouTubeVideo(
             url="https://www.youtube.com/watch?v=abcdefghijk",
@@ -216,8 +223,8 @@ class TestYouTubeSummarizerService(unittest.TestCase):
         )
         extract = mock_youtube_dl.return_value.__enter__.return_value.extract_info
         extract.side_effect = [
-            {"view_count": 42, "like_count": 0, "channel_follower_count": 900},
-            {"view_count": 43, "like_count": None, "channel_follower_count": True},
+            {"view_count": 42, "like_count": 0},
+            {"view_count": 43, "like_count": None},
             DownloadError("Unavailable"),
         ]
         self.service.llm_client = MagicMock()
@@ -228,11 +235,7 @@ class TestYouTubeSummarizerService(unittest.TestCase):
             for expected_views in (42, 43, 43):
                 result = self.service.upsert_video(store.get_videos()[0])
                 self.assertEqual(
-                    {
-                        "view_count": expected_views,
-                        "like_count": 0,
-                        "channel_subscriber_count": 900,
-                    },
+                    {"view_count": expected_views, "like_count": 0},
                     store.get_video(result).youtube_stats,
                 )
                 self.assertEqual(video.summary, result.summary)

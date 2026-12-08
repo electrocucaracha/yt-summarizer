@@ -38,7 +38,8 @@ from .notion import Client as NotionClient
 from .okf import Client as OKFClient
 from .youtube import Client as YouTubeClient
 
-METRICS_MAX_WORKERS = os.cpu_count() or 1
+# Capped to stay polite with YouTube even on machines with many cores.
+METRICS_MAX_WORKERS = min(os.cpu_count() or 1, 8)
 
 logger = logging.getLogger(__name__)
 PLAYLIST_SUMMARY_CHUNK_SIZE = 25

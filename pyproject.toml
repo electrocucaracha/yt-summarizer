@@ -12,6 +12,7 @@ dependencies = [
     "litellm",
     "headroom-ai",
     "yt-dlp",
+    "brotli",
     "googletrans",
     "python-dotenv",
 ]
