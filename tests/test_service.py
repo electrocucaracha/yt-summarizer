@@ -247,6 +247,80 @@ class TestYouTubeSummarizerService(unittest.TestCase):
         self.service.llm_client.get_main_points.assert_not_called()
         self.assertEqual([], self.service.notion_client.mock_calls)
 
+    @patch("yt_summarizer.youtube.requests.Session.post")
+    @patch("yt_summarizer.youtube.yt_dlp.YoutubeDL")
+    def test_update_metrics_changes_only_views_and_preserves_failed_notes(
+        self, mock_youtube_dl, mock_post
+    ):
+        """Metrics refreshes preserve likes and all content, even on failure."""
+        video = YouTubeVideo(
+            url="https://www.youtube.com/watch?v=abcdefghijk",
+            title="Demo",
+            summary="Existing summary.",
+            main_points="- Point",
+            youtube_stats={"view_count": 5, "like_count": 1},
+        )
+        self.service.llm_client = MagicMock()
+        self.service.notion_client = MagicMock()
+        with TemporaryDirectory() as output_dir:
+            store = self.service.okf_client = OKFClient(output_dir)
+            path = store.write_video(video)
+            before = path.read_text(encoding="utf-8")
+            mock_post.return_value.text = (
+                '{"videoPrimaryInfoRenderer":{},"originalViewCount":"42",'
+                '"expandedLikeCountIfIndifferent":{"content":"99"}}'
+            )
+
+            self.assertEqual((1, 0), self.service.update_youtube_stats())
+            after = path.read_text(encoding="utf-8")
+            self.assertEqual(before.replace("view_count: 5", "view_count: 42"), after)
+
+            mock_post.return_value.text = (
+                '{"videoPrimaryInfoRenderer":{},"originalViewCount":"0"}'
+            )
+            self.assertEqual((1, 0), self.service.update_youtube_stats())
+            self.assertEqual(after, path.read_text(encoding="utf-8"))
+
+            mock_post.return_value.text = (
+                '{"videoPrimaryInfoRenderer":{},'
+                '"expandedLikeCountIfIndifferent":{"content":"100"}}'
+            )
+            self.assertEqual((0, 1), self.service.update_youtube_stats())
+            self.assertEqual(after, path.read_text(encoding="utf-8"))
+
+        mock_youtube_dl.assert_not_called()
+        self.assertEqual([], self.service.llm_client.mock_calls)
+        self.assertEqual([], self.service.notion_client.mock_calls)
+
+    def test_update_metrics_caps_requests_before_scheduling(self):
+        """Failed requests consume the cap too; omitted limits process all notes."""
+        for limit in (None, 1, 2, 10):
+            with self.subTest(limit=limit), TemporaryDirectory() as output_dir:
+                store = self.service.okf_client = OKFClient(output_dir)
+                paths = [
+                    store.write_video(
+                        YouTubeVideo(
+                            url=f"https://www.youtube.com/watch?v=video{index}",
+                            title=f"Video {index}",
+                            summary="Summary",
+                        )
+                    )
+                    for index in range(3)
+                ]
+                before = [path.read_text(encoding="utf-8") for path in paths]
+                self.service.youtube_client = MagicMock()
+                fetch = self.service.youtube_client.get_video_stats
+                fetch.side_effect = [{}, {"view_count": 42}, {"view_count": 43}]
+                expected = min(limit or 3, 3)
+
+                self.assertEqual(
+                    (expected - 1, 1),
+                    self.service.update_youtube_stats(max_requests=limit),
+                )
+                self.assertEqual(expected, fetch.call_count)
+                for path, content in zip(paths[expected:], before[expected:]):
+                    self.assertEqual(content, path.read_text(encoding="utf-8"))
+
     def test_process_video_enriches_a_copy_of_incomplete_video(self):
         """Missing metadata and analysis should be fetched without mutating input."""
         video = YouTubeVideo(url="https://example.com/video")

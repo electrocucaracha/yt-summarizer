@@ -329,23 +329,34 @@ class YouTubeSummarizerService:
 
         return updated_video
 
-    def update_youtube_stats(self) -> tuple[int, int]:
-        """Refresh only ``youtube_stats`` of every stored OKF video note.
+    def update_youtube_stats(self, max_requests: int | None = None) -> tuple[int, int]:
+        """Refresh only ``youtube_stats.view_count`` of stored OKF video notes.
 
         Returns:
             A ``(updated, failed)`` tuple of note counts.
         """
+        if max_requests is not None and max_requests < 1:
+            raise ValueError("max_requests must be at least 1")
         if not self.okf_client:
             return 0, 0
         notes = list(self.okf_client.get_video_notes())
+        if max_requests is not None and len(notes) > max_requests:
+            click.echo(
+                f"Request limit: attempting {max_requests} video(s); "
+                f"skipping {len(notes) - max_requests}."
+            )
+            notes = notes[:max_requests]
         with ThreadPoolExecutor(max_workers=METRICS_MAX_WORKERS) as pool:
             results = pool.map(
-                lambda note: self.youtube_client.get_video_stats(note[1].url), notes
+                lambda note: self.youtube_client.get_video_stats(
+                    note[1].url, views_only=True
+                ),
+                notes,
             )
             updated = failed = 0
             for (path, video), fresh in zip(notes, results):
                 if not fresh:
-                    logger.warning("No YouTube stats retrieved for %s", video.url)
+                    logger.warning("No YouTube view count retrieved for %s", video.url)
                     failed += 1
                     continue
                 merged = merge_youtube_stats(video.youtube_stats, fresh)

@@ -389,7 +389,13 @@ def _resolve_api_base(
 @click.option(
     "--update-metrics",
     is_flag=True,
-    help="Only refresh YouTube metrics of already summarized videos in the OKF collection.",
+    help="Only refresh YouTube view counts of stored videos in the OKF collection.",
+)
+@click.option(
+    "--metrics-max-requests",
+    type=click.IntRange(min=1),
+    default=None,
+    help="Maximum requests per metrics refresh (default: all stored videos).",
 )
 def cli(  # pylint: disable=too-many-arguments,too-many-positional-arguments,too-many-branches
     notion_db_id: str | None,
@@ -404,6 +410,7 @@ def cli(  # pylint: disable=too-many-arguments,too-many-positional-arguments,too
     workers: int | None = None,
     language: str = "en",
     update_metrics: bool = False,
+    metrics_max_requests: int | None = None,
 ):
     """Summarize YouTube videos from Notion or a local OKF collection.
 
@@ -485,7 +492,9 @@ def cli(  # pylint: disable=too-many-arguments,too-many-positional-arguments,too
             if not output_dir:
                 raise click.UsageError("--update-metrics requires an OKF output dir.")
             click.echo("Updating YouTube metrics of stored videos...")
-            updated, failed = service.update_youtube_stats()
+            updated, failed = service.update_youtube_stats(
+                max_requests=metrics_max_requests
+            )
             click.echo(f"Updated {updated} video(s); {failed} failed.")
             completed_successfully = True
             return

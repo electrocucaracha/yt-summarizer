@@ -104,6 +104,8 @@ class Client:
         """
         self.session = requests.Session()
         self.session.mount("https://", HTTPAdapter(max_retries=RATE_LIMIT_RETRY))
+        self.metrics_session = requests.Session()
+        self.metrics_session.mount("https://", HTTPAdapter(max_retries=0))
         self.languages = transcript_languages(language)
         self.ytt_api = YouTubeTranscriptApi()
         self.proxy_config = None
@@ -114,7 +116,9 @@ class Client:
             logger.debug("Using Webshare proxy for transcript retrieval")
             self.ytt_api = YouTubeTranscriptApi(proxy_config=self.proxy_config)
 
-    def _get_next_stats(self, url: str) -> dict[str, int] | None:
+    def _get_next_stats(
+        self, url: str, *, single_attempt: bool = False
+    ) -> dict[str, int] | None:
         """Fetch counts from the small ``next`` API response (about 70 KB).
 
         Returns ``None`` when YouTube keeps rate limiting after the retries or
@@ -125,12 +129,14 @@ class Client:
         if not video_id:
             return {}
         proxies = self.proxy_config.to_requests_dict() if self.proxy_config else None
+        session = self.metrics_session if single_attempt else self.session
         try:
-            response = self.session.post(
+            response = session.post(
                 NEXT_ENDPOINT,
                 json={"videoId": video_id, "context": {"client": NEXT_CLIENT}},
                 proxies=proxies,
                 timeout=30,
+                allow_redirects=not single_attempt,
             )
             response.raise_for_status()
         except requests.exceptions.RetryError as err:
@@ -146,14 +152,22 @@ class Client:
             return None
         return parse_next_stats(response.text)
 
-    def get_video_stats(self, url: str) -> dict[str, int]:
+    def get_video_stats(self, url: str, *, views_only: bool = False) -> dict[str, int]:
         """Fetch public view and like counts without downloading media.
 
         Tries the lightweight ``next`` API first and falls back to scraping the
         watch page with yt-dlp only when the request fails or the response no
         longer exposes the view count of an available video.
+        With ``views_only``, return only the view count from ``next`` and never
+        retry, follow redirects, or fall back to full video extraction.
         """
-        stats = self._get_next_stats(url)
+        stats = self._get_next_stats(url, single_attempt=views_only)
+        if views_only:
+            return (
+                {"view_count": stats["view_count"]}
+                if stats and "view_count" in stats
+                else {}
+            )
         if stats is None:
             return {}
         if "view_count" in stats:

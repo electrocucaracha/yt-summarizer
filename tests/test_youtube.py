@@ -1,10 +1,13 @@
 """Tests for the YouTube client module."""
 
 import logging
+import threading
 import unittest
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from types import SimpleNamespace
 from unittest.mock import patch
 
+import pytest
 import requests
 
 from yt_summarizer.youtube import Client, parse_next_stats, transcript_languages
@@ -197,6 +200,55 @@ def test_get_video_stats_uses_proxy_and_skips_ytdlp(mock_post):
 
 
 @patch("yt_summarizer.youtube.requests.Session.post")
+def test_get_video_stats_views_only_uses_proxy_and_ignores_likes(mock_post):
+    """Metrics-only requests use the configured proxy without video extraction."""
+    mock_post.return_value = SimpleNamespace(
+        text=NEXT_BODY, raise_for_status=lambda: None
+    )
+    client = Client(proxy_username="u", proxy_password="p")
+    url = "https://www.youtube.com/watch?v=abc"
+    with patch("yt_summarizer.youtube.yt_dlp.YoutubeDL") as mock_ytdl:
+        assert client.get_video_stats(url, views_only=True) == {
+            "view_count": 1844461837
+        }
+    mock_post.assert_called_once()
+    assert mock_post.call_args.kwargs["json"]["videoId"] == "abc"
+    assert (
+        mock_post.call_args.kwargs["proxies"] == client.proxy_config.to_requests_dict()
+    )
+    mock_ytdl.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "response",
+    [
+        requests.ConnectionError("offline"),
+        requests.exceptions.RetryError("429"),
+        '{"contents":{}}',
+        '{"videoPrimaryInfoRenderer":{}}',
+        '{"videoPrimaryInfoRenderer":{},"expandedLikeCountIfIndifferent":{"content":"5"}}',
+    ],
+)
+@patch("yt_summarizer.youtube.requests.Session.post")
+def test_get_video_stats_views_only_never_falls_back(mock_post, response):
+    """Failed or missing view counts must not trigger yt-dlp."""
+    if isinstance(response, requests.RequestException):
+        mock_post.side_effect = response
+    else:
+        mock_post.return_value = SimpleNamespace(
+            text=response, raise_for_status=lambda: None
+        )
+    with patch("yt_summarizer.youtube.yt_dlp.YoutubeDL") as mock_ytdl:
+        assert (
+            Client().get_video_stats(
+                "https://www.youtube.com/watch?v=abc", views_only=True
+            )
+            == {}
+        )
+    mock_ytdl.assert_not_called()
+
+
+@patch("yt_summarizer.youtube.requests.Session.post")
 def test_get_video_stats_falls_back_to_ytdlp(mock_post):
     """yt-dlp is used when the API request fails."""
     mock_post.side_effect = requests.ConnectionError()
@@ -224,6 +276,59 @@ def test_session_retries_rate_limited_requests():
     assert 429 in retry.status_forcelist
     assert retry.respect_retry_after_header
     assert retry.allowed_methods is None
+
+
+@pytest.mark.parametrize("status", [302, 429, 503])
+def test_metrics_makes_one_attempt_without_redirects_or_retries(monkeypatch, status):
+    """Real HTTP errors and redirects cannot multiply metrics requests."""
+    attempts = []
+
+    class Handler(BaseHTTPRequestHandler):
+        """HTTP handler used to simulate redirects and retryable responses."""
+
+        def do_POST(self):  # pylint: disable=invalid-name
+            """Record each attempt and return a redirect or retryable status."""
+            attempts.append(self.path)
+            self.rfile.read(int(self.headers["Content-Length"]))
+            self.send_response(status)
+            self.send_header("Location", "/redirect")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+
+        def do_GET(self):  # pylint: disable=invalid-name
+            """Record a followed redirect so the attempt assertion catches it."""
+            attempts.append(self.path)
+            self.send_response(200)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+
+        def log_message(self, *_args):
+            """Suppress the test HTTP server's access log."""
+
+    with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
+        thread = threading.Thread(target=server.serve_forever)
+        thread.start()
+        client = Client()
+        adapter = client.metrics_session.get_adapter("https://www.youtube.com")
+        client.metrics_session.mount("http://", adapter)
+        client.metrics_session.trust_env = False
+        monkeypatch.setattr(
+            "yt_summarizer.youtube.NEXT_ENDPOINT",
+            f"http://127.0.0.1:{server.server_port}/next",
+        )
+        try:
+            assert (
+                client.get_video_stats(
+                    "https://www.youtube.com/watch?v=abc", views_only=True
+                )
+                == {}
+            )
+            assert attempts == ["/next"]
+        finally:
+            client.metrics_session.close()
+            client.session.close()
+            server.shutdown()
+            thread.join()
 
 
 @patch("yt_summarizer.youtube.requests.Session.post")

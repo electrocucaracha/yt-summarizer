@@ -7,7 +7,7 @@ import sys
 import threading
 import unittest
 from pathlib import Path
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock, call, patch
 
 import litellm
 import pytest
@@ -24,6 +24,36 @@ from yt_summarizer import (
     cli,
 )
 from yt_summarizer.model import YouTubeVideo
+
+
+@pytest.mark.parametrize("limit", [None, 2])
+@patch("yt_summarizer.YouTubeSummarizerService")
+def test_update_metrics_uses_proxy_environment_without_processing(
+    mock_service_cls, monkeypatch, tmp_path, limit
+):
+    """Proxy environment variables reach metrics mode without normal processing."""
+    monkeypatch.chdir(tmp_path)
+    service = mock_service_cls.return_value
+    service.update_youtube_stats.return_value = (1, 0)
+
+    args = ["--update-metrics", "--output-dir", str(tmp_path)]
+    if limit is not None:
+        args.extend(["--metrics-max-requests", str(limit)])
+    result = CliRunner().invoke(
+        cli,
+        args,
+        env={
+            "NOTION_DATABASE_ID": "",
+            "PROXY_USERNAME": "test-user",
+            "PROXY_PASSWORD": "test-password",
+        },
+    )
+
+    assert result.exit_code == 0, result.output
+    assert mock_service_cls.call_args.kwargs["proxy_username"] == "test-user"
+    assert mock_service_cls.call_args.kwargs["proxy_password"] == "test-password"
+    service.update_youtube_stats.assert_called_once_with(max_requests=limit)
+    assert service.mock_calls == [call.update_youtube_stats(max_requests=limit)]
 
 
 @pytest.mark.parametrize("log_level", ["DEBUG", "INFO", "WARNING"])
