@@ -1,8 +1,4 @@
-<!-- Repeated section headings (Added/Changed/Fixed) per release are expected
-     in the Keep a Changelog format, so MD024 is disabled for this file. -->
 <!-- Markdownlint-disable MD024 -->
-
-<!-- markdown-link-check-disable -->
 
 # Changelog
 
@@ -12,6 +8,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [9.3.1] - 2026-12-15
+
+### Changed
+
+- The link-check suppression in the Makefile guidance documentation now sits inline at the end of the line it applies to instead of as a standalone comment above it. [db150c00](https://github.com/electrocucaracha/yt-summarizer/commit/db150c00d8689a09a4806627868c7a4d0ac5521d)
+
+## [9.3.0] - 2026-12-15
+
+### Added
+
+- Metrics refreshes now fetch only view counts through a dedicated single-attempt HTTP path that neither retries, follows redirects, nor falls back to full watch-page scraping, cutting proxy traffic sharply. [1a16d05b](https://github.com/electrocucaracha/yt-summarizer/commit/1a16d05b1419ddaf3014934cc89c884048c6773e)
+
+## [9.2.0] - 2026-12-08
+
+### Added
+
+- Release notes for versions 8.9.0 through 9.1.0 were moved out of the unreleased section into their own dated headings, each linked to the commit that introduced it, so [8ae84219](https://github.com/electrocucaracha/yt-summarizer/commit/8ae84219d5043e624154e3bceb1beeaa91849e09)
 
 ## [9.1.0] - 2026-12-08
 
@@ -343,12 +357,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Simplified code formatting to improve readability by breaking up long list comprehensions, string literals, and conditional expressions into multiple lines, resulting in no observable change to functionality. [83f91c5c](https://github.com/electrocucaracha/yt-summarizer/commit/83f91c5ce74964379ed26f4b54e509df3810a99d)
 
-## [5.1.0] - 2026-09-12
-
-### Added
-
-- Enabled OKF knowledge bundle output to conform to OKF v0.2, restructuring the bundle layout to include one index per playlist in a subfolder, and introducing standardized video concepts with OKF-compliant frontmatter. [25600576](https://github.com/electrocucaracha/yt-summarizer/commit/25600576f0f7f230a6aa3a058d8dea1a09adee00)
-
 ## [5.0.1] - 2026-09-12
 
 ### Changed
@@ -383,502 +391,502 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Upgraded various Python packages, pre-commit hooks, and GitHub Actions in CI workflows to their latest compatible versions, enhancing security, compatibility, and performance of development and CI environments with no breaking changes to runtime code. [1c201d13](https://github.com/electrocucaracha/yt-summarizer/commit/1c201d137f0d2d8b6afeb358cb3298ea8e9c37bf)
+- Upgraded various Python packages, pre-commit hooks, and GitHub Actions used in CI workflows to their latest compatible versions, thereby improving security, compatibility, and performance of development and CI environments with no breaking changes introduced to runtime code. [1c201d13](https://github.com/electrocucaracha/yt-summarizer/commit/1c201d137f0d2d8b6afeb358cb3298ea8e9c37bf)
 
 ## [3.0.13] - 2026-09-12
 
 ### Changed
 
-- Streamlined date and time parsing for created_time, last_edited_time, date, formula, and rollup fields in the Notion API by removing unnecessary "Z" to "+00:00" replacement and utilizing direct fromisoformat usage where possible. [c8f25fa4](https://github.com/electrocucaracha/yt-summarizer/commit/c8f25fa467b26fc083d2b5e6ca8fc010469bbb7b)
+- Simplified datetime parsing for various Notion fields, allowing direct use of fromisoformat without unnecessary "Z" to "+00:00" replacement. [c8f25fa4](https://github.com/electrocucaracha/yt-summarizer/commit/c8f25fa467b26fc083d2b5e6ca8fc010469bbb7b)
 
 ## [3.0.12] - 2026-09-02
 
 ### Changed
 
-- Updated the project's dependencies to use the latest compatible versions of anyio, boto3, botocore, filelock, litellm, and regular expression, ensuring the project benefits from up-to-date bugfixes and improvements. [c92f60e0](https://github.com/electrocucaracha/yt-summarizer/commit/c92f60e04386e6c61b3beb857c81cedd69d68224)
+- Updated the project's dependencies to use the latest compatible versions, ensuring the project benefits from up-to-date bugfixes and improvements. [c92f60e0](https://github.com/electrocucaracha/yt-summarizer/commit/c92f60e04386e6c61b3beb857c81cedd69d68224)
 
 ## [3.0.11] - 2026-09-02
 
 ### Changed
 
-- Simplified the click.progressbar context manager for improved readability by using parentheses to group related elements, maintaining existing functionality and behavior with no breaking changes or migration requirements. [2859d9bf](https://github.com/electrocucaracha/yt-summarizer/commit/2859d9bf94583070b05a10f0eac565dd74520f5c)
+- Simplified the click.progressbar context manager for improved readability by using parentheses to group its components, resulting in a minor improvement in code clarity without affecting functionality or introducing breaking behavior. [2859d9bf](https://github.com/electrocucaracha/yt-summarizer/commit/2859d9bf94583070b05a10f0eac565dd74520f5c)
 
 ## [3.0.10] - 2026-09-02
 
 ### Fixed
 
-- Simplified the script's handling of GitHub tag prefixes and suffixes when parsing refs from Git ls-remote, improving readability and reducing the risk of mangling tag names without introducing any functional changes. [e94b1876](https://github.com/electrocucaracha/yt-summarizer/commit/e94b1876bf40b2ef4814efc9d545939ac5ba79aa)
+- Simplified the extraction of GitHub tag names in the update_versions.sh script to remove the risk of mangling tag names and improve readability without affecting the script's functional behavior. [e94b1876](https://github.com/electrocucaracha/yt-summarizer/commit/e94b1876bf40b2ef4814efc9d545939ac5ba79aa)
 
 ## [3.0.9] - 2026-09-02
 
 ### Changed
 
-- Aligned action version comments in CI workflows to include the leading "v" prefix, improving clarity and consistency by reducing ambiguity between SHA-pinned refs and semantic version tags. [8be5c68a](https://github.com/electrocucaracha/yt-summarizer/commit/8be5c68a1aca55ead633d171ea84f281299af360)
+- Simplified workflow version comments to include the leading "v" prefix, improving clarity and consistency in CI workflows by reducing ambiguity between SHA-pinned refs and semantic version tags. [8be5c68a](https://github.com/electrocucaracha/yt-summarizer/commit/8be5c68a1aca55ead633d171ea84f281299af360)
 
 ## [3.0.8] - 2026-09-02
 
 ### Changed
 
-- Upgraded the ai-prepare-commit-msg hook to v14.0.0, enabling the codebase to benefit from the latest features and improvements in commit message preparation. [c5c280db](https://github.com/electrocucaracha/yt-summarizer/commit/c5c280dbd0dfa47165312d39587112bd9b5dcfb5)
+- Upgraded the ai-prepare-commit-msg hook to v14.0.0 to obtain the latest features and improvements, ensuring the codebase benefits from upstream fixes and enhancements in commit message preparation. [c5c280db](https://github.com/electrocucaracha/yt-summarizer/commit/c5c280dbd0dfa47165312d39587112bd9b5dcfb5)
 
 ## [3.0.7] - 2026-09-02
 
 ### Changed
 
-- Stabilized image builds by pinning gcc and musl-dev to specific versions, reducing build-time variability and potential breakages from future package releases. [3882a0ca](https://github.com/electrocucaracha/yt-summarizer/commit/3882a0ca1a03e2d2e9bc85a45cae4c0018a2c4a9)
+- Optimized image builds by pinning gcc to 15.2.0-r5 and musl-dev to 1.2.6-r2, reducing build-time variability and potential breakages from future package releases. [3882a0ca](https://github.com/electrocucaracha/yt-summarizer/commit/3882a0ca1a03e2d2e9bc85a45cae4c0018a2c4a9)
 
 ## [3.0.6] - 2026-08-28
 
 ### Changed
 
-- Updated the setup-node action to version 7.0.0 to ensure compatibility with the latest Node.js features and security patches, and standardized the renovatebot action version comment format for improved workflow documentation consistency. [113b3476](https://github.com/electrocucaracha/yt-summarizer/commit/113b34762ff055107e35c7d7cdc0f5dcce4c6a68)
+- Updated the setup-node action to version 7.0.0 to ensure compatibility with the latest Node.js features and security patches, and standardized the renovatebot action version comment for consistency in workflow documentation. [113b3476](https://github.com/electrocucaracha/yt-summarizer/commit/113b34762ff055107e35c7d7cdc0f5dcce4c6a68)
 
 ## [3.0.5] - 2026-08-28
 
 ### Changed
 
-- Updated the pre-commit hook configuration to use the latest version of ai-prepare-commit-msg, v7.9.2, ensuring compatibility with the latest features and bugfixes. [6ca859f3](https://github.com/electrocucaracha/yt-summarizer/commit/6ca859f394d088e7ed7cfd194ed974493842bd81)
+- Updated the pre-commit hook configuration to use the latest version of the ai-prepare-commit-msg plugin, ensuring compatibility with its features and bugfixes, and potentially improving commit message suggestions and workflow reliability. [6ca859f3](https://github.com/electrocucaracha/yt-summarizer/commit/6ca859f394d088e7ed7cfd194ed974493842bd81)
 
 ## [3.0.4] - 2026-08-28
 
 ### Changed
 
-- Updated project dependencies to version 2.7.1 of the `aiohappyeyeballs` package and version 3.14.3 of the `aiohttp` package, which may require users to take migration steps to ensure continued project functionality. [d2204b8e](https://github.com/electrocucaracha/yt-summarizer/commit/d2204b8e8731ad50f9c568a9446d41a6fe3152f2)
+- Updated several packages to their latest versions, including aiohappyeyeballs, aiohttp, annotated-types, anyio, beautifulsoup4, boto3, botocore, certifi, charset-normalizer, and others. [d2204b8e](https://github.com/electrocucaracha/yt-summarizer/commit/d2204b8e8731ad50f9c568a9446d41a6fe3152f2)
 
 ## [3.0.3] - 2026-08-28
 
 ### Fixed
 
-- Prevented silent failures and resource leaks by ensuring the Notion database ID is set before upserting videos and properly cleaning up temporary directories in OKF client tests. [2b95cc32](https://github.com/electrocucaracha/yt-summarizer/commit/2b95cc32cd5baeb9fe4d214dc66e3af79c3095ee)
+- Resolves silent failures when upserting videos in Notion by requiring the Notion database ID to be set before the operation, and stabilizes test isolation by properly cleaning up temporary directories created for OKF client tests. [2b95cc32](https://github.com/electrocucaracha/yt-summarizer/commit/2b95cc32cd5baeb9fe4d214dc66e3af79c3095ee)
 
 ## [3.0.2] - 2026-08-28
 
 ### Changed
 
-- Migrated Dockerfile dependency management to Renovate, enabling more flexibility and better visibility into dependency updates, and updated the linter workflow to install the Copilot CLI and set the required token for improved error handling. [c003dfc8](https://github.com/electrocucaracha/yt-summarizer/commit/c003dfc82a0b871a6376df2701a0eb6bca186e6a)
+- Enabled more flexible and visible Dockerfile dependency management by replacing the Dockerfile-updater action with Renovate and updating the linter workflow to install Copilot CLI and set the required token. [c003dfc8](https://github.com/electrocucaracha/yt-summarizer/commit/c003dfc82a0b871a6376df2701a0eb6bca186e6a)
 
 ## [3.0.1] - 2026-08-28
 
 ### Changed
 
-- Enabled consistent documentation and commit message formatting through the enforcement of style guidelines and the introduction of the terminology rule in textlint. [1fb0ff1b](https://github.com/electrocucaracha/yt-summarizer/commit/1fb0ff1b88c7d55c264c20044bfa451149c89db5)
+- Enabled automatic linting of documentation and commit messages to enforce style guidelines and improve consistency, with the Makefile now installing and running textlint during formatting and the changelog revised for consistent capitalization and wording. [1fb0ff1b](https://github.com/electrocucaracha/yt-summarizer/commit/1fb0ff1b88c7d55c264c20044bfa451149c89db5)
 
 ## [3.0.0] - 2026-08-28
 
 ### Removed
 
-- Simplified the Docker build process by removing version pinning for gcc and musl-dev, improving compatibility with upstream images and reducing maintenance overhead, with minor differences in build environments possible but ensuring smoother CI and local builds. [528becf0](https://github.com/electrocucaracha/yt-summarizer/commit/528becf036496adabd848bcb38a32960cb7385e6)
+- Optimized the build process by switching to unpinned packages for gcc and musl-dev, improving compatibility with upstream images and reducing maintenance overhead, but potentially introducing minor differences in build environments. [528becf0](https://github.com/electrocucaracha/yt-summarizer/commit/528becf036496adabd848bcb38a32960cb7385e6)
 
 ## [2.2.0] - 2026-08-27
 
 ### Added
 
-- Enabled comprehensive documentation of all notable changes and their context through the addition of a CHANGELOG.md following Keep a Changelog and Semantic Versioning, and relaxed Markdown linter rules to accommodate Jekyll front-matter and self-contained Markdown documents. [5a477d2b](https://github.com/electrocucaracha/yt-summarizer/commit/5a477d2b3ba0ab998674076d884d574dc01cec5b)
+- Enabled comprehensive project documentation by introducing a CHANGELOG.md following Keep a Changelog and Semantic Versioning, and a .markdownlint.yml file relaxing specific linter rules to accommodate Jekyll front-matter and self-contained Markdown documents. [5a477d2b](https://github.com/electrocucaracha/yt-summarizer/commit/5a477d2b3ba0ab998674076d884d574dc01cec5b)
 
 ## [2.1.0] - 2026-08-27
 
 ### Added
 
-- BREAKING: Enabled support for localStorage of summaries in Open Knowledge Format (OKF) bundles with YAML frontmatter, requiring explicit output directory or Notion configuration to ensure seamless transition from existing Notion-based deployments. [682ccab5](https://github.com/electrocucaracha/yt-summarizer/commit/682ccab538d8295ce27f7a9314057c0c062a758e)
+- BREAKING: Enabled support for the Open Knowledge Format (OKF) storage backend, which allows the application to run without Notion credentials, storing results in a local "docs" directory by default, and requires explicit output_dir or Notion configuration to maintain compatibility with existing deployments. [682ccab5](https://github.com/electrocucaracha/yt-summarizer/commit/682ccab538d8295ce27f7a9314057c0c062a758e)
 
 ## [2.0.0] - 2026-08-27
 
 ### Removed
 
-- Simplified the development and lint environments by eliminating redundant formatting steps and removing the unnecessary dependency on pyink, as other tools such as black, ruff, and isort already cover necessary formatting and style checks. [2c576e28](https://github.com/electrocucaracha/yt-summarizer/commit/2c576e28f64948eec53e1648d1043245fcb4e4bf)
+- Simplified the development and lint environments by removing redundant formatting tool pyink, as necessary formatting and style checks are already covered by tools like black, ruff, and isort. [2c576e28](https://github.com/electrocucaracha/yt-summarizer/commit/2c576e28f64948eec53e1648d1043245fcb4e4bf)
 
 ## [1.33.4] - 2026-08-27
 
 ### Changed
 
-- Updated dependencies to their latest versions, ensuring compatibility and reducing maintenance burden by addressing upstream bugfixes, security patches, and new features. [77b414fc](https://github.com/electrocucaracha/yt-summarizer/commit/77b414fc5302280f22e88abc2ae32b8681309107)
+- Updated dependencies to their latest versions, ensuring compatibility and reducing maintenance burden through the inclusion of upstream bugfixes, security patches, and new features. [77b414fc](https://github.com/electrocucaracha/yt-summarizer/commit/77b414fc5302280f22e88abc2ae32b8681309107)
 
 ## [1.33.3] - 2026-05-15
 
 ### Changed
 
-- Upgraded the scheduled update workflow to securely use the WORKFLOW_TOKEN, suppressing secrets-outside-env warnings and addressing CVE-2026-44431 and CVE-2026-44432 by upgrading urllib3 to 2.7.0. [39bee61f](https://github.com/electrocucaracha/yt-summarizer/commit/39bee61f12def9770f5c0d376aeede261c92f895)
+- Upgraded the update workflow to use the WORKFLOW_TOKEN for authentication, resolving PR creation failures and addressing CVE-2026-44431 and CVE-2026-44432. [39bee61f](https://github.com/electrocucaracha/yt-summarizer/commit/39bee61f12def9770f5c0d376aeede261c92f895)
 
 ## [1.33.2] - 2026-05-08
 
 ### Changed
 
-- The update workflow now uses the github.token environment variable for creating pull requests, replacing the need for a WORKFLOW_TOKEN secret. [6d63ed58](https://github.com/electrocucaracha/yt-summarizer/commit/6d63ed58ae9a55bb8ad3918a95167c16180f3989)
+- Updated the update workflow to use the `github.token` for creating pull requests, eliminating the need for the `WORKFLOW_TOKEN` secret. [6d63ed58](https://github.com/electrocucaracha/yt-summarizer/commit/6d63ed58ae9a55bb8ad3918a95167c16180f3989)
 
 ## [1.33.1] - 2026-05-06
 
 ### Changed
 
-- Stabilized the formatter workflow, addressing super-linter failures and improving overall project stability with refined error handling and compliance with linter rules. [762bc849](https://github.com/electrocucaracha/yt-summarizer/commit/762bc84970b8c7b3c86a41263a877c7ca8df60c1)
+- Refined error handling in the transcript iterator to correctly process snippet objects and improved YouTube transcript API handling to address super-linter failures and stabilize the formatter workflow. [762bc849](https://github.com/electrocucaracha/yt-summarizer/commit/762bc84970b8c7b3c86a41263a877c7ca8df60c1)
 
 ## [1.33.0] - 2026-05-06
 
 ### Added
 
-- Enabled robust handling of LLM providers and Notion data by resolving effective API base URLs, normalizing rich text fields, and improving error handling for transcript API failures, with comprehensive tests added to ensure compatibility and reliability. [271bb586](https://github.com/electrocucaracha/yt-summarizer/commit/271bb58690a6beed14b78b8aa9f7177c46c90757)
+- Improved compatibility with multiple LLM providers and robustness when ingesting Notion data by enabling explicit API base resolution, Notion text normalization, and enhanced error handling throughout the summarization workflow. [271bb586](https://github.com/electrocucaracha/yt-summarizer/commit/271bb58690a6beed14b78b8aa9f7177c46c90757)
 
 ## [1.32.1] - 2026-05-06
 
 ### Changed
 
-- Simplified the dependencies of workflow files by updating GitHub Actions to their latest available versions, including setup-uv, setup-go, Docker actions, and actions/ai-inference, thereby improving security and ensuring compatibility with upstream changes and bugfixes. [662b5e4b](https://github.com/electrocucaracha/yt-summarizer/commit/662b5e4be43b0c33c6e7cd6cb05681d0476cbfd7)
+- Updated GitHub Actions to their latest versions, improving security and ensuring compatibility with upstream changes and bugfixes, while also enabling the update_versions.sh script to pin specific actions to prevent auto-updating when required. [662b5e4b](https://github.com/electrocucaracha/yt-summarizer/commit/662b5e4be43b0c33c6e7cd6cb05681d0476cbfd7)
 
 ## [1.32.0] - 2026-05-06
 
 ### Added
 
-- Enabled translation features by adding `googletrans` to the main dependencies and updating several other dependencies to newer versions, ensuring compatibility and keeping the environment up to date with upstream improvements and security fixes. [fc75447f](https://github.com/electrocucaracha/yt-summarizer/commit/fc75447f82e313f5a6f4c0230c428d7cb46cc838)
+- Enabled translation features by introducing googletrans and updating multiple dependencies to newer versions, including httpx, h2, hpack, and hyperframe. [fc75447f](https://github.com/electrocucaracha/yt-summarizer/commit/fc75447f82e313f5a6f4c0230c428d7cb46cc838)
 
 ## [1.31.0] - 2026-05-06
 
 ### Added
 
-- Enabled automated pre-commit checks for the repository, enforcing code quality and consistency before changes are committed, with tools for linting, formatting, and generating commit messages. [ad33c0ef](https://github.com/electrocucaracha/yt-summarizer/commit/ad33c0ef3ea2adc35fd82fc68fa0d9615657be45)
+- Enabled automated pre-commit checks for the repository, enforcing code quality and consistency before changes are committed through tools including whitespace trimming, YAML validation, Markdown formatting, and AI-driven commit message generation. [ad33c0ef](https://github.com/electrocucaracha/yt-summarizer/commit/ad33c0ef3ea2adc35fd82fc68fa0d9615657be45)
 
 ## [1.30.2] - 2026-04-24
 
 ### Changed
 
-- Resolved Trivy vulnerability scan failures by updating the super-linter to version 8.6.0 and making related configuration changes to prevent crashes and suppress warnings. [716fbdcb](https://github.com/electrocucaracha/yt-summarizer/commit/716fbdcb8ba927b7f2850111cd322e3527c83906)
+- Resolved Trivy vulnerability scan failures by updating the super-linter to version 8.6.0 and applying additional configuration changes to prevent crashes and suppress warnings. [716fbdcb](https://github.com/electrocucaracha/yt-summarizer/commit/716fbdcb8ba927b7f2850111cd322e3527c83906)
 
 ## [1.30.1] - 2026-04-24
 
 ### Fixed
 
-- Resolved the issue of creating pull requests by passing the WORKFLOW_TOKEN to PR-creation actions in the update workflow, requiring no migration steps. [39bb4dbd](https://github.com/electrocucaracha/yt-summarizer/commit/39bb4dbd644bcf02bd30af3f21cc4071164f97ef)
+- The update workflow now securely updates the Dockerfile in the check-dockerfile job using the WORKFLOW_TOKEN, replacing the need for the GITHUB_TOKEN. [39bb4dbd](https://github.com/electrocucaracha/yt-summarizer/commit/39bb4dbd644bcf02bd30af3f21cc4071164f97ef)
 
 ## [1.30.0] - 2026-04-14
 
 ### Added
 
-- Enabled support for the MCP Dev Summit 2026, a pivotal event for the Model Context Protocol (MCP) ecosystem, allowing the community to scale rapidly and tackle foundational challenges. [90081696](https://github.com/electrocucaracha/yt-summarizer/commit/90081696a4fd77e661388d4563361829fc9d6ec3)
+- Enabled the MCP Dev Summit 2026 as a foundational infrastructure powering agentic AI, reflecting the ecosystem's rapid maturation into robust, intent-driven agent orchestration. [90081696](https://github.com/electrocucaracha/yt-summarizer/commit/90081696a4fd77e661388d4563361829fc9d6ec3)
 
 ## [1.29.5] - 2026-04-14
 
 ### Fixed
 
-- The GitHub Actions, linter configuration, and project setup were updated to improve code quality and security, with no breaking changes introduced. [c3f6c8dd](https://github.com/electrocucaracha/yt-summarizer/commit/c3f6c8dd4bc5a182b06b3e358e0ab9428424cca7)
+- Stabilized test execution by updating the pytest command to include doctest modules and modifying the linter workflow to exclude certain directories and disable validation for certain tools. [c3f6c8dd](https://github.com/electrocucaracha/yt-summarizer/commit/c3f6c8dd4bc5a182b06b3e358e0ab9428424cca7)
 
 ## [1.29.4] - 2026-04-14
 
 ### Changed
 
-- Improved the documentation and usability of the `yt_summarizer` library by updating its docstrings and example usage. [f3750367](https://github.com/electrocucaracha/yt-summarizer/commit/f37503672b7a8213914bd73425b9ff551105b627)
+- Improved documentation clarity was enabled by updating docstrings to include examples. [f3750367](https://github.com/electrocucaracha/yt-summarizer/commit/f37503672b7a8213914bd73425b9ff551105b627)
 
 ## [1.29.3] - 2026-04-14
 
 ### Fixed
 
-- Enforced semantic line breaks in Markdown to ensure consistent formatting and maintain high code quality for developers integrating with the yt-summarizer project via GitHub Copilot. [a8e83cb0](https://github.com/electrocucaracha/yt-summarizer/commit/a8e83cb09e3ef1754b45075d94a1bd18aba073ee)
+- Stabilized Markdown formatting by enforcing semantic line breaks in prose. [a8e83cb0](https://github.com/electrocucaracha/yt-summarizer/commit/a8e83cb09e3ef1754b45075d94a1bd18aba073ee)
 
 ## [1.29.2] - 2026-04-14
 
 ### Changed
 
-- Updated the README.md file to accurately reflect the yt-summarizer tool's new features and capabilities. [17d58924](https://github.com/electrocucaracha/yt-summarizer/commit/17d58924c99306b73e171ffd67df0671569c56a6)
+- Enabled flexible configuration with local models via Ollama and cloud-based services through LiteLLM, and updated the README.md file to reflect the tool's latest features and functionality, including support for ingesting YouTube playlists, generating per-video summaries and main points, and producing executive summaries that synthesize the collection. [17d58924](https://github.com/electrocucaracha/yt-summarizer/commit/17d58924c99306b73e171ffd67df0671569c56a6)
 
 ## [1.29.1] - 2026-04-13
 
 ### Changed
 
-- Simplified markdownlint configuration to resolve CI failures in summary-samples.md, enabling longer line lengths and duplicate headings under different parent headings. [d972fbae](https://github.com/electrocucaracha/yt-summarizer/commit/d972fbae874733ae27cb5d9c8932781e997cfaa5)
+- Optimized markdownlint configuration to prevent CI failures in summary-samples.md by introducing a minimal set of required overrides and ensuring compliance with markdownlint rules. [d972fbae](https://github.com/electrocucaracha/yt-summarizer/commit/d972fbae874733ae27cb5d9c8932781e997cfaa5)
 
 ## [1.29.0] - 2026-04-13
 
 ### Added
 
-- Updated the documentation set to include reordered summary samples and updated links to the full sample collection. [c93f74ce](https://github.com/electrocucaracha/yt-summarizer/commit/c93f74ce637bc488fb2a398d6a3efa18236aed82)
+- The documentation set now includes the "Developer Productivity" playlist in its new location, allowing users to easily access and reference the reordered summary samples. [c93f74ce](https://github.com/electrocucaracha/yt-summarizer/commit/c93f74ce637bc488fb2a398d6a3efa18236aed82)
 
 ## [1.28.1] - 2026-04-12
 
 ### Fixed
 
-- Resolved line-length violations in the summary-samples.md file to adhere to MD013 and SEMBR conventions, resulting in a revised documentation file with improved formatting. [bc6dca6c](https://github.com/electrocucaracha/yt-summarizer/commit/bc6dca6c023c9455d4d9b83b885be2d104ec3705)
+- Stabilized documentation clarity by splitting long lines, replacing inconsistent terminology, and reflowing text to meet established guidelines and formatting limits. [bc6dca6c](https://github.com/electrocucaracha/yt-summarizer/commit/bc6dca6c023c9455d4d9b83b885be2d104ec3705)
 
 ## [1.28.0] - 2026-04-12
 
 ### Added
 
-- Improved the readability of documentation by introducing semantic breaks in Markdown prose. [83d26e72](https://github.com/electrocucaracha/yt-summarizer/commit/83d26e72966d1435a39de681ddf4670070494ef1)
+- Improved the documentation for the yt-summarizer project by introducing semantic breaks for Markdown prose, following the SEMBR guidelines, which enhances the readability of text and includes new examples of playlist summary samples. [83d26e72](https://github.com/electrocucaracha/yt-summarizer/commit/83d26e72966d1435a39de681ddf4670070494ef1)
 
 ## [1.27.0] - 2026-04-12
 
 ### Added
 
-- Increased character limits for various summary types to 2000 for transcript and main points summaries and 6000 for executive summaries, requiring updates to user prompts and tests to reflect the new limits. [6468d195](https://github.com/electrocucaracha/yt-summarizer/commit/6468d1950419ddd33369b4a19bd25f5bb49ce5bf)
+- Increased character limits for various summary types to improve summarization accuracy and efficiency, allowing for longer summaries in API and CLI usage, as well as internal service behavior, without introducing breaking changes or security risks. [6468d195](https://github.com/electrocucaracha/yt-summarizer/commit/6468d1950419ddd33369b4a19bd25f5bb49ce5bf)
 
 ## [1.26.0] - 2026-04-12
 
 ### Added
 
-- The summaries table in the README.md file has been modernized to include detailed descriptions of each event, providing a more comprehensive view of the content and improving understanding and access to the event summaries. [7421aa7b](https://github.com/electrocucaracha/yt-summarizer/commit/7421aa7b2a3a0c8f8d8478bff63cdfa044760df3)
+- Improved the summaries table in the README.md file to provide more comprehensive and structured descriptions of each event, enhancing user understanding and access to the information presented. [7421aa7b](https://github.com/electrocucaracha/yt-summarizer/commit/7421aa7b2a3a0c8f8d8478bff63cdfa044760df3)
 
 ## [1.25.1] - 2026-04-12
 
 ### Changed
 
-- The required Python version has been hardened to 3.13, and several dependencies, including aiohttp and aiohappyeyeballs, have been updated, with aiohttp's version bumped to 3.13.5. [9045666d](https://github.com/electrocucaracha/yt-summarizer/commit/9045666d83f077bcf09872b4b9198c4f27321629)
+- Updated dependencies to Python 3.13, affecting the `aiohappyeyeballs` and `aiohttp` packages with numerous wheel files updated for the new Python version. [9045666d](https://github.com/electrocucaracha/yt-summarizer/commit/9045666d83f077bcf09872b4b9198c4f27321629)
 
 ## [1.25.0] - 2026-04-12
 
 ### Added
 
-- Enabled generation of executive summaries for playlists through the CLI, where the CLI function now generates and prints a concise summary. [1ad79b39](https://github.com/electrocucaracha/yt-summarizer/commit/1ad79b390dc2cd2ed1d3e189def0a11bfcf4e568)
+- Enabled generation of executive summaries for YouTube playlists, allowing users to easily access a concise summary of the playlist content. [1ad79b39](https://github.com/electrocucaracha/yt-summarizer/commit/1ad79b390dc2cd2ed1d3e189def0a11bfcf4e568)
 
 ## [1.24.0] - 2026-04-12
 
 ### Added
 
-- Optimized fetching pages from Notion databases by leveraging the data source query endpoint when available, reducing the number of API calls and increasing efficiency without altering the API contract or requiring migration steps. [3c540669](https://github.com/electrocucaracha/yt-summarizer/commit/3c540669e8bc882bcc535798e0785ed03414e11a)
+- Enabled improved performance and reliability when fetching page properties from Notion databases by utilizing the data source query endpoint when available. [3c540669](https://github.com/electrocucaracha/yt-summarizer/commit/3c540669e8bc882bcc535798e0785ed03414e11a)
 
 ## [1.23.1] - 2026-04-12
 
 ### Fixed
 
-- The documentation for the yt-summarizer project now includes a note on how to troubleshoot unreachable LLM endpoints, providing users with the necessary information to resolve connection issues. [2e9a5c13](https://github.com/electrocucaracha/yt-summarizer/commit/2e9a5c1381d7021b928cd6c8e314d973ac7d1d3a)
+- Resolved the documentation to include specific connection error messages for unreachable LLM endpoints and improved logging for troubleshooting the processing pipeline. [2e9a5c13](https://github.com/electrocucaracha/yt-summarizer/commit/2e9a5c1381d7021b928cd6c8e314d973ac7d1d3a)
 
 ## [1.23.0] - 2026-04-11
 
 ### Added
 
-- Introduced comprehensive documentation and coding guidelines that emphasize clarity, accuracy, and user-centricity, enabling developers to write clean and maintainable code. [a92141cc](https://github.com/electrocucaracha/yt-summarizer/commit/a92141cc35b42896c46201b581ab92d43e0f77f5)
+- Enabled the creation of high-quality software documentation and shell scripts through the introduction of documentation-writer and shell-scripting guidelines skills, and review-and-refactor and Makefile instructions. [a92141cc](https://github.com/electrocucaracha/yt-summarizer/commit/a92141cc35b42896c46201b581ab92d43e0f77f5)
 
 ## [1.22.4] - 2026-04-11
 
 ### Fixed
 
-- Resolved the warning about secrets outside of environment variables in the update.yml file and updated the Dockerfile to use the latest versions of gcc and musl-dev. [6dce804e](https://github.com/electrocucaracha/yt-summarizer/commit/6dce804ebc906714797b1a5421cb955fa4b3de76)
+- Resolved the issue of secrets being outside of the environment by suppressing the corresponding warning in update.yml and updated Dockerfile to use the latest versions of gcc and musl-dev. [6dce804e](https://github.com/electrocucaracha/yt-summarizer/commit/6dce804ebc906714797b1a5421cb955fa4b3de76)
 
 ## [1.22.3] - 2026-03-25
 
 ### Fixed
 
-- Skip artifact attestation on pull requests to avoid unnecessary checks. [0f0739c2](https://github.com/electrocucaracha/yt-summarizer/commit/0f0739c26748085353c94d43bdfb8b04f7c8e67f)
+- Artifact attestation on pull requests is now skipped, resolving a potential issue where the process would fail on PRs. [0f0739c2](https://github.com/electrocucaracha/yt-summarizer/commit/0f0739c26748085353c94d43bdfb8b04f7c8e67f)
 
 ## [1.22.2] - 2026-03-25
 
 ### Changed
 
-- Optimized code formatting and linting in the **init**.py and notion.py files to improve code quality and maintainability. [26add623](https://github.com/electrocucaracha/yt-summarizer/commit/26add623762663c3659353966bc1e3bebe84c7e7)
+- Improved the formatting and readability of the `__init__.py` and `notion.py` files by applying the `black/ruff` style and addressing pylint violations. [26add623](https://github.com/electrocucaracha/yt-summarizer/commit/26add623762663c3659353966bc1e3bebe84c7e7)
 
 ## [1.22.1] - 2026-03-25
 
 ### Fixed
 
-- Simplified the YAML linting configuration format to remove an unnecessary line, resulting in a slightly more streamlined configuration file with no breaking changes or migration requirements. [b5e65c0c](https://github.com/electrocucaracha/yt-summarizer/commit/b5e65c0cf2fbbfcbf5aae75e1c6a562ad7237860)
+- Simplified the YAML linter configuration to remove unnecessary line breaks, resulting in a minor improvement to the linter's efficiency without introducing breaking behavior, API or CLI changes, or security impact. [b5e65c0c](https://github.com/electrocucaracha/yt-summarizer/commit/b5e65c0cf2fbbfcbf5aae75e1c6a562ad7237860)
 
 ## [1.22.0] - 2026-03-25
 
 ### Added
 
-- Enabled improved visibility into playlist contents by displaying the title of a YouTube playlist and its videos. [945cfe37](https://github.com/electrocucaracha/yt-summarizer/commit/945cfe372d31a31e5fcea4d9e7511ece286a48e0)
+- Introduced detailed playlist information to the CLI, including titles and video lists, with the `get_videos_from_playlist` method now returning a dictionary with 'title' and 'videos' keys. [945cfe37](https://github.com/electrocucaracha/yt-summarizer/commit/945cfe372d31a31e5fcea4d9e7511ece286a48e0)
 
 ## [1.21.2] - 2026-03-25
 
 ### Fixed
 
-- Truncates text properties to 2000 characters to prevent errors when saving summaries and main points, logging warnings for affected users who save large text blocks. [f9a08d3f](https://github.com/electrocucaracha/yt-summarizer/commit/f9a08d3f6d8007f58d9cf0a832ddb442d73ce306)
+- Truncated text properties are now automatically shortened to 2000 characters when exceeding Notion's limit, with a warning logged to notify users of the change. [f9a08d3f](https://github.com/electrocucaracha/yt-summarizer/commit/f9a08d3f6d8007f58d9cf0a832ddb442d73ce306)
 
 ## [1.21.1] - 2026-03-25
 
 ### Changed
 
-- Enabled yamllint scanning for the project, resolving super-linter failures and improving code quality. [1700b030](https://github.com/electrocucaracha/yt-summarizer/commit/1700b03035b7a064677b2ff15a251fbbc9933cbd)
+- Stabilized yamllint scanning for generated directories and super-linter failures by integrating yamllint config into the make fmt target and updating relevant configuration files. [1700b030](https://github.com/electrocucaracha/yt-summarizer/commit/1700b03035b7a064677b2ff15a251fbbc9933cbd)
 
 ## [1.21.0] - 2026-03-25
 
 ### Added
 
-- Enabled a click progress bar in the CLI to display the current item being processed during video processing, and introduced a specific connection error message with the failing API base and model values when the LLM endpoint is unavailable. [90991b85](https://github.com/electrocucaracha/yt-summarizer/commit/90991b85cc7fb3a1e4855ad734532c679a720056)
+- Enabled a progress bar to be displayed when processing videos, allowing users to track the progress of video processing without introducing any breaking behavior or migration requirements. [90991b85](https://github.com/electrocucaracha/yt-summarizer/commit/90991b85cc7fb3a1e4855ad734532c679a720056)
 
 ## [1.20.1] - 2026-03-17
 
 ### Changed
 
-- Enabled super-linter CI to pass by updating multiple linter configurations and dependencies, resolving issues with pylint docstrings, mypy type annotations, action versions, shell, and ruff formatting, as well as fixing the EditorConfig linter and a KeyError in the og:title meta tag. [28339e40](https://github.com/electrocucaracha/yt-summarizer/commit/28339e401ad3b8fb4c000b200f03d34828448103)
+- Stabilized the super-linter CI by resolving multiple linter and dependency issues, including updating action versions, adding docstrings to test files, fixing mypy type annotation errors, and standardizing formatting with .editorconfig and .ruff.toml files. [28339e40](https://github.com/electrocucaracha/yt-summarizer/commit/28339e401ad3b8fb4c000b200f03d34828448103)
 
 ## [1.20.0] - 2026-03-16
 
 ### Added
 
-- Enabled seamless integration of multiple video processing and summarization for users, allowing them to efficiently process and summarize multiple videos from a single YouTube playlist. [3d23f2d9](https://github.com/electrocucaracha/yt-summarizer/commit/3d23f2d9a87d1c602f79ccd8d3ff743d8f453e46)
+- Enabled support for processing multiple videos from a single YouTube playlist, improving the efficiency of the summarization pipeline and allowing users to process large collections of videos more easily. [3d23f2d9](https://github.com/electrocucaracha/yt-summarizer/commit/3d23f2d9a87d1c602f79ccd8d3ff743d8f453e46)
 
 ## [1.19.0] - 2026-03-08
 
 ### Added
 
-- Enabled the processing of YouTube playlists, allowing the application to update the Notion database with video summaries from playlists. [61543ed0](https://github.com/electrocucaracha/yt-summarizer/commit/61543ed0554ee15a639bdab8a9aa3af5040cb529)
+- Enabled playlist processing for the YouTube summarizer, allowing it to extract video metadata from playlists and update the Notion database with video summaries. [61543ed0](https://github.com/electrocucaracha/yt-summarizer/commit/61543ed0554ee15a639bdab8a9aa3af5040cb529)
 
 ## [1.18.0] - 2026-03-07
 
 ### Added
 
-- Enabled lint checks for code style by introducing a new tox environment that utilizes ruff, black, isort, and pyink, replacing outdated uvx installation scripts with Astral's uv installer. [f40d64a0](https://github.com/electrocucaracha/yt-summarizer/commit/f40d64a0adf5fc192bf3a762952cfd6c27308115)
+- Enabled the use of a secure HTTPS request for installing the uvx tool in the tox environment for lint-check. [f40d64a0](https://github.com/electrocucaracha/yt-summarizer/commit/f40d64a0adf5fc192bf3a762952cfd6c27308115)
 
 ## [1.17.0] - 2026-03-07
 
 ### Added
 
-- Enabled users to run tests with a simplified command by introducing a new `test` target in the Makefile. [fb109c55](https://github.com/electrocucaracha/yt-summarizer/commit/fb109c55527afd704c5f2ea9d673b89c9e36a90f)
+- Introduce a new make test command that supersedes the uvx tox command in the CONTRIBUTING.md file, requiring contributors to use make test to execute all tests. [fb109c55](https://github.com/electrocucaracha/yt-summarizer/commit/fb109c55527afd704c5f2ea9d673b89c9e36a90f)
 
 ## [1.16.0] - 2026-03-07
 
 ### Added
 
-- Enabled additional code style and formatting checks through the introduction of linters uvx, ruff, black, isort, and pyink, requiring users to run additional commands to format their code and leading to improved code consistency and adherence to best practices. [49ad2eca](https://github.com/electrocucaracha/yt-summarizer/commit/49ad2eca2bacefc9f9dcf1d2c53f7abab4b3ee20)
+- Enabled the enforcement of code style and formatting through the addition of linters including uvx, ruff, black, isort, and pyink, which requires running make fmt to apply the new rules and is reflected in the updated pyproject.toml file. [49ad2eca](https://github.com/electrocucaracha/yt-summarizer/commit/49ad2eca2bacefc9f9dcf1d2c53f7abab4b3ee20)
 
 ## [1.15.2] - 2026-03-06
 
 ### Changed
 
-- Optimized the project's CI pipeline by resolving linter failures due to improved handling of empty response files, suppressed false positives, and corrected code style issues, ensuring all checks pass successfully. [1b3cead6](https://github.com/electrocucaracha/yt-summarizer/commit/1b3cead6b457b582d1e365ebb842dd9372252317)
+- Optimized CI linter checks to suppress known issues and enforce consistent formatting, resolving issues with Trivy, pylint, ruff, isort, and shellcheck. [1b3cead6](https://github.com/electrocucaracha/yt-summarizer/commit/1b3cead6b457b582d1e365ebb842dd9372252317)
 
 ## [1.15.1] - 2026-03-06
 
 ### Changed
 
-- Enabled comprehensive error handling for age-restricted videos, improved code formatting, and updated configuration files to ensure compatibility with linters and formatters. [49312b05](https://github.com/electrocucaracha/yt-summarizer/commit/49312b05dfbbea03d27e763f71000acf3a8aa7b7)
+- Simplified the handling of age-restricted YouTube videos by raising specific exceptions when encountering restricted or unavailable content. [49312b05](https://github.com/electrocucaracha/yt-summarizer/commit/49312b05dfbbea03d27e763f71000acf3a8aa7b7)
 
 ## [1.15.0] - 2026-03-06
 
 ### Added
 
-- Enabled detailed documentation for the process_playlist method through the addition of a docstring, providing users with improved understanding of its arguments, return value, and processing flow without introducing any breaking behavior or API contract changes. [56549ebb](https://github.com/electrocucaracha/yt-summarizer/commit/56549ebb7b84aa9fe8e345838839ff431e7d63aa)
+- Enabled detailed documentation of the `process_playlist` method's processing flow and arguments through the addition of a docstring. [56549ebb](https://github.com/electrocucaracha/yt-summarizer/commit/56549ebb7b84aa9fe8e345838839ff431e7d63aa)
 
 ## [1.14.0] - 2026-03-06
 
 ### Added
 
-- Enabled the processing of YouTube playlists via the CLI, allowing users to update the Notion database with video summaries. [ec1d04c1](https://github.com/electrocucaracha/yt-summarizer/commit/ec1d04c1a699cb01f6c7f870946f60d491db8e12)
+- Enabled the summarizer to process YouTube playlists by introducing a new CLI option to specify the playlist URL to process. [ec1d04c1](https://github.com/electrocucaracha/yt-summarizer/commit/ec1d04c1a699cb01f6c7f870946f60d491db8e12)
 
 ## [1.13.0] - 2026-02-18
 
 ### Added
 
-- Enabled a clean make target, allowing users to easily remove temporary files and directories generated by the build process, with the 'lint' target now depending on it. [d51aa81f](https://github.com/electrocucaracha/yt-summarizer/commit/d51aa81fbf5e9a0e58b95c6889dbe5b9a56d7b5b)
+- Enabled a clean make target in the Makefile, allowing users to easily remove temporary files and directories generated during development and testing without any breaking changes or migration requirements. [d51aa81f](https://github.com/electrocucaracha/yt-summarizer/commit/d51aa81fbf5e9a0e58b95c6889dbe5b9a56d7b5b)
 
 ## [1.12.3] - 2026-02-18
 
 ### Fixed
 
-- Resolved Kubernetes deployment configuration issues to meet best practices and improve security by specifying resource requests and limits, and updating security settings. [8c3ed26e](https://github.com/electrocucaracha/yt-summarizer/commit/8c3ed26ee572a3f3be3e34154cf6682fdef341fb)
+- Resolved Kubernetes deployment configuration issues by adding a namespace, service account, and security context to the CronJob, resulting in improved security and compliance with Kubernetes best practices without requiring any migration steps or changing the API or CLI contract. [8c3ed26e](https://github.com/electrocucaracha/yt-summarizer/commit/8c3ed26ee572a3f3be3e34154cf6682fdef341fb)
 
 ## [1.12.2] - 2026-02-18
 
 ### Fixed
 
-- Resolved documentation linting issues by updating the GitHub Actions workflow to include necessary permissions for accessing documentation files. [4c48c39e](https://github.com/electrocucaracha/yt-summarizer/commit/4c48c39e16633244b0a64e7534920a4374fbb4f5)
+- Resolved issues with the GitHub Actions workflow for documentation by addressing lint problems and ensuring proper checking of documentation links and instructions. [4c48c39e](https://github.com/electrocucaracha/yt-summarizer/commit/4c48c39e16633244b0a64e7534920a4374fbb4f5)
 
 ## [1.12.1] - 2026-02-18
 
 ### Fixed
 
-- Resolved potential encoding-related errors in file handling by ensuring consistent encoding of file contents. [ad14a634](https://github.com/electrocucaracha/yt-summarizer/commit/ad14a63470f0aeebcb46979d5d4df454f883194b)
+- Stabilized Python linting to improve code quality with no breaking behavior, API or CLI changes, security impact, or config schema changes. [ad14a634](https://github.com/electrocucaracha/yt-summarizer/commit/ad14a63470f0aeebcb46979d5d4df454f883194b)
 
 ## [1.12.0] - 2026-02-17
 
 ### Added
 
-- Optimized the YouTube summarizer service to update only modified records, resulting in improved performance and reduced database load. [2c2f7dd6](https://github.com/electrocucaracha/yt-summarizer/commit/2c2f7dd6c56a573b6be6ef7060738cd51171276a)
+- Optimized the service to update only modified records, reducing unnecessary database updates and introducing a new API change where the `updated` flag is set to `True` when a video's title, summary, or main points are fetched or generated. [2c2f7dd6](https://github.com/electrocucaracha/yt-summarizer/commit/2c2f7dd6c56a573b6be6ef7060738cd51171276a)
 
 ## [1.11.2] - 2026-02-17
 
 ### Changed
 
-- Updated the dependencies to their latest versions with no impact on system behavior. [c47c9aec](https://github.com/electrocucaracha/yt-summarizer/commit/c47c9aec015cfde43dee04497fdeae389c057273)
+- Updated the project's dependencies to use the latest available versions. [c47c9aec](https://github.com/electrocucaracha/yt-summarizer/commit/c47c9aec015cfde43dee04497fdeae389c057273)
 
 ## [1.11.1] - 2026-02-17
 
 ### Fixed
 
-- Resolved the Docker build dependencies to use newer versions of gcc and musl-dev, requiring users who build the Docker image to adjust their build process accordingly. [aa5dc54e](https://github.com/electrocucaracha/yt-summarizer/commit/aa5dc54ee2bd1b5881f7bad8f130e9e14e4c8e75)
+- Stabilized the Docker build environment by updating dependencies to use newer versions of gcc and musl-dev, requiring users who build the Docker image to rebuild with the updated dependencies. [aa5dc54e](https://github.com/electrocucaracha/yt-summarizer/commit/aa5dc54ee2bd1b5881f7bad8f130e9e14e4c8e75)
 
 ## [1.11.0] - 2026-02-17
 
 ### Added
 
-- Enabled runme support for easier development and testing, updating the GitHub workflows for documentation and linter checks, and the contributing guide to reflect new installation and verification processes. [a7c58e84](https://github.com/electrocucaracha/yt-summarizer/commit/a7c58e8495a287a3a9e7cc09e55596c2dea0a5a9)
+- Enabled automated checks of documentation links and syntax, as well as the use of the runme CLI for development environment setup and process verification. [a7c58e84](https://github.com/electrocucaracha/yt-summarizer/commit/a7c58e8495a287a3a9e7cc09e55596c2dea0a5a9)
 
 ## [1.10.1] - 2026-02-16
 
 ### Fixed
 
-- The GitHub workflow now correctly listens for pushes and pull requests on the "master" branch, resolving a workflow behavior issue. [f545ffe2](https://github.com/electrocucaracha/yt-summarizer/commit/f545ffe28cc1a59b82caad4cf580030dc06b82fc)
+- Resolved the build trigger branch for GitHub Actions workflows to use the standard "main" branch instead of "master", affecting users who rely on these workflows for automated builds with no migration steps required. [f545ffe2](https://github.com/electrocucaracha/yt-summarizer/commit/f545ffe28cc1a59b82caad4cf580030dc06b82fc)
 
 ## [1.10.0] - 2026-02-16
 
 ### Added
 
-- Enabled the automation of the summarization process on a daily basis by providing a Kubernetes deployment resource that runs a container with the yt-summarizer image, connecting to a Notion database and using a specified LLM model. [e2e829d0](https://github.com/electrocucaracha/yt-summarizer/commit/e2e829d0028457aaf6ff799625fbe20f07877313)
+- Enabled support for deploying the application in a Kubernetes environment through the addition of a Kubernetes deployment resource. [e2e829d0](https://github.com/electrocucaracha/yt-summarizer/commit/e2e829d0028457aaf6ff799625fbe20f07877313)
 
 ## [1.9.2] - 2026-02-16
 
 ### Fixed
 
-- Standardized the project's code formatting with the adoption of the `fmt` tool, which now automatically reformats code to conform to the project's coding style, affecting the `ci/update_versions.sh` script and the `README.md` file. [4e1dde7d](https://github.com/electrocucaracha/yt-summarizer/commit/4e1dde7d3b4db6740f847bfd2ae66ac448c609b3)
+- The code formatting is now consistently applied to the project thanks to the automated execution of the `fmt` command on exit. [4e1dde7d](https://github.com/electrocucaracha/yt-summarizer/commit/4e1dde7d3b4db6740f847bfd2ae66ac448c609b3)
 
 ## [1.9.1] - 2026-02-16
 
 ### Fixed
 
-- Resolved several linting issues across the codebase including APK package version pinning, line length adjustments, import ordering corrections, and Python type annotation fixes. [8801dcbd](https://github.com/electrocucaracha/yt-summarizer/commit/8801dcbd4f59a09b34333183353d292d5db73337)
+- Resolved several linting issues across the project, including updating the Dockerfile to specify APK package versions, reformatted model.py to meet line length requirements, and refactored test files for improved import ordering, with no breaking changes. [8801dcbd](https://github.com/electrocucaracha/yt-summarizer/commit/8801dcbd4f59a09b34333183353d292d5db73337)
 
 ## [1.9.0] - 2026-02-16
 
 ### Added
 
-- Enabled automated version updates on Fridays at midnight, triggered by a schedule and workflow dispatch, with no breaking changes to APIs or existing functionality. [63e3d465](https://github.com/electrocucaracha/yt-summarizer/commit/63e3d465649eda79da907399ff25b3da0f27fbde)
+- Enabled scheduled workflows to update versions in GitHub Actions and Dockerfile on Fridays at midnight, and also sync dependencies with uvx, with a manual review of updated versions required. [63e3d465](https://github.com/electrocucaracha/yt-summarizer/commit/63e3d465649eda79da907399ff25b3da0f27fbde)
 
 ## [1.8.0] - 2026-02-16
 
 ### Added
 
-- Introduced automatic code formatting capabilities through the addition of a fmt target to the build process, allowing maintainers to easily format the codebase using tools like shfmt, yamlfmt, and prettier. [94c46dbe](https://github.com/electrocucaracha/yt-summarizer/commit/94c46dbe2a9f786b06cb3b30dca7e33d548b6ef4)
+- Enabled the formatting of code according to specific style guides through the addition of a new target called `fmt` in the build process, resulting in improved code readability and consistency. [94c46dbe](https://github.com/electrocucaracha/yt-summarizer/commit/94c46dbe2a9f786b06cb3b30dca7e33d548b6ef4)
 
 ## [1.7.0] - 2026-02-16
 
 ### Added
 
-- Enabled a visual representation of the tool's functionality in the README.md file, providing users with a clearer understanding of how it works. [e341c1ae](https://github.com/electrocucaracha/yt-summarizer/commit/e341c1ae20a5f4b4524dd8e5b950fae7734f58ed)
+- Introduced a diagram image in the README.md file to provide a visual representation of the tool's functionality. [e341c1ae](https://github.com/electrocucaracha/yt-summarizer/commit/e341c1ae20a5f4b4524dd8e5b950fae7734f58ed)
 
 ## [1.6.0] - 2026-02-16
 
 ### Added
 
-- Enabled contributors to more easily get started with the project by providing a pull request template and a CONTRIBUTING.md file that outlines development setup, code standards, testing, and commit/pull request process. [6a833d87](https://github.com/electrocucaracha/yt-summarizer/commit/6a833d877e7e7696d3e6c5a144698aed8fc08a6e)
+- Enabled contributors to follow a standardized development process by introducing documentation outlining project coding style, testing requirements, and commit message format. [6a833d87](https://github.com/electrocucaracha/yt-summarizer/commit/6a833d877e7e7696d3e6c5a144698aed8fc08a6e)
 
 ## [1.5.0] - 2026-02-16
 
 ### Added
 
-- Automated code quality checks and syntax validation are now enabled through the addition of a linter CI task that includes multiple linters and provides detailed analysis. [3ac246f9](https://github.com/electrocucaracha/yt-summarizer/commit/3ac246f952b3e90e4ab077bcd30c049e3b6f6496)
+- Enabled GitHub Actions workflows to run automated code quality checks on push and pull requests, providing immediate feedback to developers through linter results and AI-driven recommendations for improvement. [3ac246f9](https://github.com/electrocucaracha/yt-summarizer/commit/3ac246f952b3e90e4ab077bcd30c049e3b6f6496)
 
 ## [1.4.0] - 2026-02-16
 
 ### Added
 
-- Automated build and Docker image publishing are now enabled for main branch pushes and tag pushes, streamlining the project's build and deployment process. [a553a03c](https://github.com/electrocucaracha/yt-summarizer/commit/a553a03c19b19fcd9ffdb8e2c8b0819e2dc52818)
+- Automated Docker image creation and publication is now enabled through a new workflow triggered on pushes to and pull requests to the main branch. [a553a03c](https://github.com/electrocucaracha/yt-summarizer/commit/a553a03c19b19fcd9ffdb8e2c8b0819e2dc52818)
 
 ## [1.3.0] - 2026-02-16
 
 ### Added
 
-- Introduced a new configuration option that allows users to specify a custom Notion API token file location, requiring a valid token file for the application to function correctly. [84dc7f0b](https://github.com/electrocucaracha/yt-summarizer/commit/84dc7f0b71b4fcd0a303b92f7fd50b2270d2e390)
+- Introduced the ability to store the Notion API token in a file, allowing users to provide their token through either a file or the NOTION_TOKEN environment variable. [84dc7f0b](https://github.com/electrocucaracha/yt-summarizer/commit/84dc7f0b71b4fcd0a303b92f7fd50b2270d2e390)
 
 ## [1.2.0] - 2026-02-16
 
 ### Added
 
-- Enabled users to package the application into a container for easier deployment with the addition of a Dockerfile, which minimizes dependencies and includes environment variables for configuration. [9a0ff98a](https://github.com/electrocucaracha/yt-summarizer/commit/9a0ff98a6c01aefefa9d20bab476f0c834016ca8)
+- Enabled users to containerize the application by providing a Dockerfile that simplifies deployment and ensures consistent environments through a health check, minimal dependencies, and environment variable configuration. [9a0ff98a](https://github.com/electrocucaracha/yt-summarizer/commit/9a0ff98a6c01aefefa9d20bab476f0c834016ca8)
 
 ## [1.1.0] - 2026-02-16
 
 ### Added
 
-- Enabled improved integration with Notion, enhanced YouTube transcript extraction, and more flexible configuration options for language models, resulting in improved functionality for content curation, research archives, team collaboration, and knowledge base development. [bebcbf21](https://github.com/electrocucaracha/yt-summarizer/commit/bebcbf210b97628865b5a0ab6e3cc21594346b6c)
+- Enabled seamless integration with Notion to extract video titles and transcripts, and generate concise summaries using configurable language models. [bebcbf21](https://github.com/electrocucaracha/yt-summarizer/commit/bebcbf210b97628865b5a0ab6e3cc21594346b6c)
 
 ## [1.0.0] - 2026-02-15
 
 ### Added
 
-- Enabled a YouTube video summarizer application that retrieves videos, extracts transcripts, generates summaries using Large Language Models, and updates a Notion database with analysis results. [67debed3](https://github.com/electrocucaracha/yt-summarizer/commit/67debed3f03776325f4e3cd62021f310b21a53ad)
+- Enabled initial support for summarizing YouTube videos through a Python-based automation tool that integrates with Notion databases, extracts metadata and transcripts, and generates summaries using Large Language Models. [67debed3](https://github.com/electrocucaracha/yt-summarizer/commit/67debed3f03776325f4e3cd62021f310b21a53ad)
