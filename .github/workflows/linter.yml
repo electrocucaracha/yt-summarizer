@@ -48,7 +48,7 @@ jobs:
       contents: read
       models: read
       issues: write
-    uses: electrocucaracha/gh-workflows/.github/workflows/linter.yml@71e4e96b50b203c2b8e7d680859c5c3136d8acc3 # v14.1.1
+    uses: electrocucaracha/gh-workflows/.github/workflows/linter.yml@ad571216e99a068ae497da2d3c18da047a170e02 # v17.1.0
     with:
       validate_overrides: |-
         {
